@@ -28,6 +28,7 @@ function RootLayoutNav() {
       <Stack.Screen name="setup" options={{ headerShown: false }} />
       <Stack.Screen name="unlock" options={{ headerShown: false }} />
       <Stack.Screen name="forgot-pin" options={{ headerShown: false }} />
+      <Stack.Screen name="android-guide" options={{ headerShown: false }} />
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
     </Stack>
   );

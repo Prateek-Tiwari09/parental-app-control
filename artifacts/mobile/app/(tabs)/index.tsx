@@ -175,12 +175,24 @@ export default function DashboardScreen() {
         onAction={() => router.push("/(tabs)/settings")}
       />
 
-      <View style={[styles.infoBox, { backgroundColor: colors.primary + "0F", borderColor: colors.primary + "28" }]}>
-        <Feather name="info" size={15} color={colors.primary} />
-        <Text style={[styles.infoText, { color: colors.primary, fontFamily: "Inter_400Regular" }]}>
-          To block apps on Android, go to Settings and enable the KidLock Accessibility Service. This lets the app detect when a protected app is opened.
-        </Text>
-      </View>
+      <TouchableOpacity
+        activeOpacity={0.85}
+        onPress={() => router.push("/android-guide")}
+        style={[styles.workaroundCard, { backgroundColor: colors.accent + "0F", borderColor: colors.accent + "28" }]}
+      >
+        <View style={[styles.workaroundIcon, { backgroundColor: colors.accent }]}>
+          <Feather name="smartphone" size={18} color="#fff" />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={[styles.workaroundTitle, { color: colors.foreground, fontFamily: "Inter_600SemiBold" }]}>
+            Android Workarounds
+          </Text>
+          <Text style={[styles.workaroundSub, { color: colors.mutedForeground, fontFamily: "Inter_400Regular" }]}>
+            No APK needed — use Play Store restrictions, Digital Wellbeing & Family Link
+          </Text>
+        </View>
+        <Feather name="chevron-right" size={18} color={colors.accent} />
+      </TouchableOpacity>
     </ScrollView>
   );
 }
@@ -318,6 +330,24 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   badgeText: { fontSize: 12 },
+  workaroundCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderRadius: 14,
+    borderWidth: 1,
+    padding: 14,
+    gap: 12,
+    marginTop: 8,
+  },
+  workaroundIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  workaroundTitle: { fontSize: 14, marginBottom: 2 },
+  workaroundSub: { fontSize: 12, lineHeight: 17 },
   infoBox: {
     borderRadius: 12,
     padding: 14,
