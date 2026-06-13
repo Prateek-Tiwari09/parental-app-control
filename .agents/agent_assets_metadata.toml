@@ -1,8 +1,13 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "_qOlxJDWM4DTs549snCb3"
 uri = "file://artifacts/mobile/assets/images/icon.png"
 type = "image"
 title = "kidlock parental control shield icon"
+
+[[outputs]]
+id = "Q1d3D9P1_daK_1vCgyQjT"
+uri = "file://attached_assets/kidlock-qr.png"
+type = "image"
+title = "KidLock — Scan with Expo Go"
