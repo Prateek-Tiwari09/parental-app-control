@@ -6,12 +6,14 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAppProtection } from "@/context/AppProtectionContext";
 import { useAuth } from "@/context/AuthContext";
 import { useColors } from "@/hooks/useColors";
+import { useLastOpened } from "@/hooks/useLastOpened";
 
 export default function DashboardScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const { isProtectionEnabled, toggleProtection, protectedApps } = useAppProtection();
   const { lock } = useAuth();
+  const { label: lastOpenedLabel } = useLastOpened();
 
   const bottomPad = Platform.OS === "web" ? 34 : insets.bottom;
 
@@ -40,6 +42,14 @@ export default function DashboardScreen() {
           <Text style={[styles.headerTitle, { color: colors.foreground, fontFamily: "Inter_700Bold" }]}>
             KidLock
           </Text>
+          {lastOpenedLabel ? (
+            <View style={styles.lastOpenedRow}>
+              <Feather name="clock" size={11} color={colors.mutedForeground} />
+              <Text style={[styles.lastOpenedText, { color: colors.mutedForeground, fontFamily: "Inter_400Regular" }]}>
+                Last opened: {lastOpenedLabel}
+              </Text>
+            </View>
+          ) : null}
         </View>
         <TouchableOpacity
           style={[styles.lockBtn, { backgroundColor: colors.secondary }]}
@@ -268,6 +278,8 @@ const styles = StyleSheet.create({
   },
   greeting: { fontSize: 13, marginBottom: 2 },
   headerTitle: { fontSize: 26 },
+  lastOpenedRow: { flexDirection: "row", alignItems: "center", gap: 4, marginTop: 4 },
+  lastOpenedText: { fontSize: 11 },
   lockBtn: {
     width: 44,
     height: 44,
